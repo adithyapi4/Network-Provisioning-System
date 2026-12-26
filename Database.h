@@ -1,7 +1,9 @@
 #ifndef DATABASE_H
 #define DATABASE_H
 
+#include <string>
 #include <vector>
+
 class Mobile;
 struct AuthResult;
 struct PendingRecord;
@@ -38,6 +40,7 @@ public:
     std::vector<RejectedRecord> get_rejected_requests() const;
     std::vector<ProvisionedRecord> get_provisioned_requests() const;
     CustomerDetails load_customer_details(const std::string &crn) const;
+    ~Database();
 };
 
 #endif

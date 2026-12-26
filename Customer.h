@@ -14,7 +14,7 @@ protected:
 
 public:
     Customer(const std::string &name, const std::string &pincode, const std::string &aadhaar_no, const std::string &email);
-    virtual const std::string& get_crn() const { throw std::logic_error("get_crn() called on a Customer"); }
+    virtual const std::string &get_crn() const { throw std::logic_error("get_crn() called on a Customer"); }
     virtual ~Customer() = default;
 
 private:

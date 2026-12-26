@@ -20,7 +20,7 @@ void new_connection_prepaid(Customer *&new_customer, Database &db)
         new_customer = connection;
         return;
     }
-    
+
     delete connection;
     throw DatabaseError("Unable to insert new connection!");
 }
@@ -50,7 +50,7 @@ void port_in_prepaid(Customer *&new_customer, Database &db)
         new_customer = connection;
         return;
     }
-    
+
     delete connection;
     throw DatabaseError("Unable to insert new connection!");
 }
@@ -65,7 +65,7 @@ void new_connection_postpaid(Customer *&new_customer, Database &db)
         new_customer = connection;
         return;
     }
-    
+
     delete connection;
     throw DatabaseError("Unable to insert new connection!");
 }
@@ -95,7 +95,7 @@ void port_in_postpaid(Customer *&new_customer, Database &db)
         new_customer = connection;
         return;
     }
-    
+
     delete connection;
     throw DatabaseError("Unable to insert new connection!");
 }

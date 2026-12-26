@@ -7,7 +7,6 @@
 #include <thread>
 #include <cctype>
 #include <algorithm>
-#include "Payment.h"
 
 bool Card::isValidCVV(const std::string &cvv)
 {
@@ -16,7 +15,8 @@ bool Card::isValidCVV(const std::string &cvv)
         return false;
     }
 
-    if (!std::all_of(cvv.begin(), cvv.end(), [](unsigned char c) { return std::isdigit(c);}))
+    if (!std::all_of(cvv.begin(), cvv.end(), [](unsigned char c)
+                     { return std::isdigit(c); }))
     {
         return false;
     }
@@ -60,9 +60,9 @@ void Card::validate_card_details()
         return;
     }
 
-    if (!(std::isdigit(static_cast<unsigned char>(expiry[0])) && 
-          std::isdigit(static_cast<unsigned char>(expiry[1])) && 
-          std::isdigit(static_cast<unsigned char>(expiry[3])) && 
+    if (!(std::isdigit(static_cast<unsigned char>(expiry[0])) &&
+          std::isdigit(static_cast<unsigned char>(expiry[1])) &&
+          std::isdigit(static_cast<unsigned char>(expiry[3])) &&
           std::isdigit(static_cast<unsigned char>(expiry[4]))))
     {
         validity = false;

@@ -43,7 +43,7 @@ void payment_success_message(const Customer &new_customer, Database &db)
     {
         std::cout << "Connection request placed successfully!\n";
     }
-    
+
     throw DatabaseError("Unable to update payment status!\n");
 }
 

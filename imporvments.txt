@@ -1,8 +1,0 @@
-1. tighten aadhaar verification
-2. tighten email verification
-3. tighten upc verification
-4. tighten ICCID
-5. improve mobile number generation
-6. im not improving cryptography as i have not done my cryptography course yet
-7. exception handling
-8. get_key() function

@@ -82,7 +82,7 @@ bool add_user(Database &db, bool is_admin)
                 {
                     return true;
                 }
-                
+
                 throw DatabaseError("Unable to add user!");
             }
             else

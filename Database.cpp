@@ -446,7 +446,7 @@ bool Database::update_provisioner_password(const std::string &prov_id, const std
     return ok;
 }
 
-Database::~Database() 
+Database::~Database()
 {
     sqlite3_close(db);
 }

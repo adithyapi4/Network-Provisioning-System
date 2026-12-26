@@ -21,7 +21,7 @@ Customer::Customer(const std::string &name, const std::string &pincode, const st
 
 void Customer::verify_email()
 {
-     std::string otp;
+    std::string otp;
     std::cout << "Enter the OTP sent to " << _email << ": ";
     std::cin >> otp;
     if (!isNumber(otp))

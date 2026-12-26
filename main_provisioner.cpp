@@ -247,7 +247,7 @@ int main()
                                 {
                                     throw DatabaseError("Unable to reject connection!");
                                 }
-                                
+
                                 break;
 
                             default:
