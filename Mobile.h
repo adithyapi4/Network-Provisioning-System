@@ -1,47 +1,40 @@
 #ifndef MOBILE_H
 #define MOBILE_H
-#include <vector>
+
 #include <string>
 #include <string_view>
+#include "Customer.h"
 
 class Mobile : public Customer
 {
-    static unsigned int total_no_of_connections_requests;
-    static unsigned int no_of_pending_requests;
-    static unsigned int no_of_provisioned_requests;
-    static unsigned int no_of_rejected_requests;
-
-    std::string type{};
-    std::string connection_type{};
-    std::string mobile_no{};
-    std::string status{};
-    std::string iccid{};
-    std::string upc{};
-    std::string reason{};
-    std::string crn{};
-
-    friend void write_to_file(const std::vector<Mobile> &mobile_connections);
-    friend void mobile_provisioning(Mobile &);
-    friend std::ostream &operator<<(std::ostream &, const Mobile &);
+private:
+    std::string _type;
+    std::string _connection_type;
+    std::string _mobile_no{};
+    std::string _status;
+    std::string _iccid;
+    std::string _upc;
+    std::string _reason{};
+    std::string _crn;
 
     void verify_no();
     void verify_upc();
-    void generate_crn();
-    void generate_mobile_no();
 
 public:
     Mobile(const Customer &customer_info, const std::string_view c_type);
     Mobile(const Customer &customer_info, const std::string_view c_type, const std::string &m_no);
-    Mobile(const std::string &name, const std::string &pincode, const std::string &aadhaar, const std::string &email, const std::string &type, const std::string &c_type, const std::string &m_no, const std::string &status, const std::string &iccid, const std::string &reason, const std::string &crn);
-    std::string get_status() const { return status; }
-    void set_status(std::string_view s) { status = s; }
-    std::string get_crn() const { return crn; }
-    std::string get_reason() const { return reason; }
-    void set_reason(std::string_view r) { reason = r; }
-    void display_no() const;
-    static void display_stats();
-    static void prov_increment();
-    static void rej_increment();
+    void generate_crn();
+    const std::string& get_name() const { return _name; }
+    const std::string& get_pincode() const { return _pincode; }
+    const std::string& get_aadhaar() const { return _aadhaar_no; }
+    const std::string& get_email() const { return _email; }
+    const std::string& get_mobile_no() const { return _mobile_no; }
+    const std::string& get_type() const { return _type; }
+    const std::string& get_status() const { return _status; }
+    const std::string& get_conn_type() const { return _connection_type; }
+    const std::string& get_reason() const { return _reason; }
+    const std::string& get_upc() const { return _upc; }
+    const std::string& get_crn() const override { return _crn; }
 };
 
 #endif

@@ -1,11 +1,28 @@
+#include "Card.h"
+
 #include <iostream>
 #include <string>
 #include <chrono>
 #include <ctime>
-#include <iomanip>
 #include <thread>
+#include <cctype>
+#include <algorithm>
 #include "Payment.h"
-#include "Card.h"
+
+bool Card::isValidCVV(const std::string &cvv)
+{
+    if (cvv.length() != 3 && cvv.length() != 4)
+    {
+        return false;
+    }
+
+    if (!std::all_of(cvv.begin(), cvv.end(), [](unsigned char c) { return std::isdigit(c);}))
+    {
+        return false;
+    }
+
+    return true;
+}
 
 void Card::get_payment_details()
 {
@@ -13,7 +30,7 @@ void Card::get_payment_details()
     std::cin >> card_no;
     std::cout << "Enter the expiry: ";
     std::cin >> expiry;
-    std::cout << "Enter card holder's name: ";
+    std::cout << "Enter cardholder's name: ";
     std::getline(std::cin >> std::ws, card_holder_name);
 
     validate_card_details();
@@ -24,12 +41,12 @@ void Card::validate_card_details()
     validity = true;
     int i{};
     unsigned int card_no_sum{};
-    int card_no_int[20];
-    auto now = std::chrono::system_clock::now();
-    std::time_t currentTime = std::chrono::system_clock::to_time_t(now);
-    std::tm *localTime = std::localtime(&currentTime);
-    int MM = localTime->tm_mon + 1;
-    int YY = (localTime->tm_year + 1900) % 100;
+    int card_no_int[20]{};
+    const auto now = std::chrono::system_clock::now();
+    const std::time_t currentTime = std::chrono::system_clock::to_time_t(now);
+    const std::tm *localTime = std::localtime(&currentTime);
+    const int MM = localTime->tm_mon + 1;
+    const int YY = (localTime->tm_year + 1900) % 100;
 
     if ((card_no.length() > 19) || (card_no.length() < 12))
     {
@@ -43,8 +60,17 @@ void Card::validate_card_details()
         return;
     }
 
-    int card_MM = ((expiry[0] - '0') * 10) + (expiry[1] - '0');
-    int card_YY = ((expiry[3] - '0') * 10) + (expiry[4] - '0');
+    if (!(std::isdigit(static_cast<unsigned char>(expiry[0])) && 
+          std::isdigit(static_cast<unsigned char>(expiry[1])) && 
+          std::isdigit(static_cast<unsigned char>(expiry[3])) && 
+          std::isdigit(static_cast<unsigned char>(expiry[4]))))
+    {
+        validity = false;
+        return;
+    }
+
+    const int card_MM = ((expiry[0] - '0') * 10) + (expiry[1] - '0');
+    const int card_YY = ((expiry[3] - '0') * 10) + (expiry[4] - '0');
 
     if (!((card_MM > 0) && (card_MM < 13)))
     {
@@ -82,7 +108,6 @@ void Card::validate_card_details()
         }
         card_no_int[i++] = digit;
     }
-    card_no_int[i] = -1;
 
     for (int j = i - 2; j >= 0; j -= 2)
     {
@@ -107,14 +132,15 @@ void Card::validate_card_details()
 
 bool Card::make_payment()
 {
-    if (validity == false)
+    if (!validity)
     {
         return false;
     }
 
     std::cout << "Enter the CVV: ";
     std::cin >> cvv;
-    if (!(cvv > 99 && cvv < 10000))
+
+    if (!isValidCVV(cvv))
     {
         std::cout << "Invalid CVV!" << std::endl;
         return false;
